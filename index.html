@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Deviation Dashboard</title>
+
+    <style>
+        body {
+            font-family: "Inter", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #eef1f5;
+            color: #2d2d2d;
+            line-height: 1.5;
+        }
+
+        h2 {
+            background: #1f2937;
+            padding: 18px 24px;
+            color: #fff;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+            margin: 0 0 25px 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .section {
+            width: 95%;
+            max-width: 1300px;
+            background: #ffffff;
+            padding: 26px 32px;
+            margin: 25px auto;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        h3 {
+            margin-bottom: 18px;
+            font-size: 20px;
+            color: #111827;
+            border-left: 4px solid #3b82f6;
+            padding-left: 10px;
+        }
+
+
+        /* FORM ELEMENTS ---------------------------------------------------------- */
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 220px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+
+        select,
+        input {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f9fafb;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+            outline: none;
+        }
+
+        .button-container {
+            margin-top: 10px;
+        }
+
+        .button-container button,
+        button {
+            padding: 12px 28px;
+            background: #2563eb;
+            border: none;
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        .form-note {
+            display: block;
+            margin-top: 5px;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+
+
+        /* KPI CARDS -------------------------------------------------------------- */
+
+        #kpiCards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1150px;
+            margin: 10px auto 0;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 5px solid #3b82f6;
+            transition: transform 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .kpi-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .kpi-card p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #374151;
+        }
+
+
+        /* PIE CHART GRID --------------------------------------------------------- */
+
+        .pie-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1150px;
+            margin: 20px auto 10px;
+        }
+
+        .pie-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .pie-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .pie-card h4 {
+            margin-bottom: 14px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+
+        /* TABLES ------------------------------------------------------- */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        th {
+            background: #1e293b;
+            color: white;
+            padding: 14px;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover td {
+            background: #eef6ff;
+        }
+
+        #pagination {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        #pagination button {
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* Bar chart container styling */
+        #blockChartContainer {
+            width: 100%;
+            max-width: 900px;
+            /* controls width */
+            margin: 30px auto;
+            /* center it */
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Control canvas height */
+        #blockChart {
+            max-height: 380px;
+            width: 100% !important;
+        }
+
+        /* RESPONSIVE -------------------------------------------------------------- */
+
+        @media (max-width: 1200px) {
+
+            #kpiCards,
+            .pie-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            #kpiCards,
+            .pie-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            #blockChart {
+                max-height: 250px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>📊 Deviation Analysis Dashboard</h2>
+
+    <div id="loginBox" style="width:300px; margin:20px auto;
+    padding:20px; background:white; border-radius:10px;">
+
+        <h3>Login</h3>
+
+        <label>Email:</label>
+        <input id="emailInput" type="email" style="width:100%; padding:8px; margin-bottom:10px;">
+
+        <label>Secret Key:</label>
+        <input id="secretInput" type="password" style="width:100%; padding:8px; margin-bottom:10px;">
+
+        <button onclick="login()" style="width:100%; padding:10px; background:#2563eb; color:white;">
+            Login
+        </button>
+    </div>
+
+
+    <div id="dashboardContent" style="display:none;">
+        <div class="section" id="customAnalysis">
+            <h3>Custom Period Analysis</h3>
+
+            <div class="form-row">
+                <label for="period">Select Period:</label>
+                <select id="period">
+                    <option value="">-- Auto (Today) --</option>
+                    <option value="day">Day</option>
+                    <option value="month">Month</option>
+                    <option value="quarter">Quarter</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="date">Date (for Day):</label>
+                    <input type="date" id="date">
+                </div>
+                <div class="form-group">
+                    <label for="year">Year:</label>
+                    <input type="number" id="year" placeholder="2025">
+                </div>
+                <div class="form-group">
+                    <label for="month">Month (1-12):</label>
+                    <input type="number" id="month">
+                </div>
+                <div class="form-group">
+                    <label for="quarter">Quarter (1-4):</label>
+                    <input type="number" id="quarter">
+                </div>
+            </div>
+
+
+            <div class="form-row">
+                <small class="form-note">Use these dates for Block-wise analysis</small>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="startDate">Blockwise Start Date:</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="form-group">
+                    <label for="endDate">Blockwise End Date:</label>
+                    <input type="date" id="endDate">
+                </div>
+            </div>
+
+            <div class="button-container">
+                <button onclick="fetchDashboard()">Analyze</button>
+            </div>
+        </div>
+
+
+
+        <div class="section">
+            <h3>📌 KPI Summary</h3>
+            <div id="kpiCards">
+                <!-- <div class="kpi-row" id="includingTodayRow"></div>
+            <div class="kpi-row" id="intraDayRow"></div> -->
+            </div>
+        </div>
+
+
+        <div class="section">
+            <h3>📌 Error Bands Pie Charts</h3>
+            <div id="pieCards" class="pie-grid"></div>
+
+        </div>
+
+
+        <div class="section">
+            <h3>📌 Blockwise Error Day Count</h3>
+            <table id="blockTable">
+                <thead>
+                    <tr>
+                        <th>Block</th>
+                        <th>IncludingToday Error Days</th>
+                        <th>IntraDay Error Days</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div id="pagination" style="margin-top:10px;">
+                <button onclick="prevPage()">Prev</button>
+                <span id="pageInfo"></span>
+                <button onclick="nextPage()">Next</button>
+            </div>
+
+            <div id="blockChartContainer" style="margin-top:20px;">
+                <canvas id="blockChart"></canvas>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📅 Daily Performance (Range)</h3>
+
+            <table id="dailyPerformanceTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>IncludingToday Score</th>
+                        <th>IntraDay Score</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div id="dailyPagination" style="margin-top:10px;">
+                <button onclick="prevDailyPage()">Prev</button>
+                <span id="dailyPageInfo"></span>
+                <button onclick="nextDailyPage()">Next</button>
+            </div>
+
+            <div style="margin-top:10px;">
+                <button onclick="exportDailyPerformance()">Export CSV</button>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h3>📈 Daily Performance Trend</h3>
+            <div style="width: 100%; max-width: 900px; margin: auto;">
+                <canvas id="dailyPerformanceChart"></canvas>
+            </div>
+        </div>
+
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- <script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script> -->
+
+    <script>
+        let blockChart = null;
+        let dailyPerformanceChart = null;
+        let currentPage = 1;
+        const rowsPerPage = 10;
+        let currentBlocks = [];
+        let dailyDataAll = [];
+        let dailyCurrentPage = 1;
+        const dailyRowsPerPage = 10;
+
+        function login() {
+            const email = document.getElementById("emailInput").value;
+            const secret = document.getElementById("secretInput").value;
+
+            if (!email || !secret) {
+                alert("Enter both email and secret key");
+                return;
+            }
+
+            // store locally
+            localStorage.setItem("login_email", email);
+            localStorage.setItem("login_secret", secret);
+
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("dashboardContent").style.display = "block";
+
+            fetchDashboard();
+        }
+
+
+        // Fetch dashboard data
+        async function fetchDashboard() {
+            try {
+                const email = localStorage.getItem("login_email");
+                const secret = localStorage.getItem("login_secret");
+
+                if (!email || !secret) {
+                    alert("Please login first");
+                    return;
+                }
+
+                let period = document.getElementById("period").value;
+                let date = document.getElementById("date").value;
+                let year = document.getElementById("year").value;
+                let month = document.getElementById("month").value;
+                let quarter = document.getElementById("quarter").value;
+                let startDate = document.getElementById("startDate").value;
+                let endDate = document.getElementById("endDate").value;
+
+                const params = [];
+                if (period) params.push(`period=${period}`);
+                if (date) params.push(`date=${date}`);
+                if (year) params.push(`year=${year}`);
+                if (month) params.push(`month=${month}`);
+                if (quarter) params.push(`quarter=${quarter}`);
+                if (startDate) params.push(`start_date=${startDate}`);
+                if (endDate) params.push(`end_date=${endDate}`);
+
+                // let url = "http://127.0.0.1:8000/dashboard";
+
+                let url = `http://127.0.0.1:8000/dashboard?email=${encodeURIComponent(email)}&clientSecret=${encodeURIComponent(secret)}`;
+                if (params.length > 0) url += "&" + params.join("&");
+
+
+                const res = await fetch(url);
+                const data = await res.json();
+
+                // ---------- KPI CARDS ----------
+                renderKPIs(data.period_analysis);
+
+                // ---------- BLOCKWISE TABLE ----------
+                renderBlockwise(data.blockwise_analysis);
+
+                // ---------- PIE CHARTS ----------
+                renderPieCharts(data.period_analysis);
+
+                // renderDailyPerformance(data.daily_performance_analysis);
+
+                if (!startDate && !endDate && !period) {
+                    fetchDailyLast7Days();
+                } else if (data.daily_performance_analysis) {
+                    renderDailyPerformance(data.daily_performance_analysis);
+                }
+            } catch (err) {
+                console.error("Error fetching dashboard:", err);
+                alert("Error connecting to backend");
+            }
+        }
+
+
+
+        //  Render KPI Cards
+        function renderKPIs(p) {
+            const kpiDiv = document.getElementById("kpiCards");
+            kpiDiv.innerHTML = "";
+
+            // First add IncludingToday cards
+            ["day", "month", "quarter"].forEach(periodKey => {
+                const periodData = p[periodKey];
+                if (!periodData?.IncludingToday) return;
+                const d = periodData.IncludingToday;
+                const label = periodKey === "day" ? periodData.date :
+                    periodKey === "month" ? periodData.month :
+                        `Q${periodData.quarter} ${periodData.year}`;
+                kpiDiv.innerHTML += `
+            <div class="kpi-card">
+                <h4>${periodKey} - IncludingToday (${label})</h4>
+                <p>Min Error: ${d.min_error ?? d.min_error_quarter}</p>
+                <p>Max Error: ${d.max_error ?? d.max_error_quarter}</p>
+                <p>Avg Performance: ${d.avg_performance ?? d.avg_performance_quarter}</p>
+                <p>Total Blocks >5: ${d.total_blocks_gt_threshold ?? "N/A"}</p>
+            </div>
+        `;
+            });
+
+            // Then add IntraDay cards
+            ["day", "month", "quarter"].forEach(periodKey => {
+                const periodData = p[periodKey];
+                if (!periodData?.IntraDay) return;
+                const d = periodData.IntraDay;
+                const label = periodKey === "day" ? periodData.date :
+                    periodKey === "month" ? periodData.month :
+                        `Q${periodData.quarter} ${periodData.year}`;
+                kpiDiv.innerHTML += `
+            <div class="kpi-card">
+                <h4>${periodKey} - IntraDay (${label})</h4>
+                <p>Min Error: ${d.min_error ?? d.min_error_quarter}</p>
+                <p>Max Error: ${d.max_error ?? d.max_error_quarter}</p>
+                <p>Avg Performance: ${d.avg_performance ?? d.avg_performance_quarter}</p>
+                <p>Total Blocks >4: ${d.total_blocks_gt_threshold ?? "N/A"}</p>
+            </div>
+        `;
+            });
+        }
+
+        // Render Blockwise Table & Chart
+        function renderBlockwise(blockData) {
+            if (!blockData || !blockData.success) return;
+            currentBlocks = blockData.block_error_day_counts;
+            currentPage = 1;
+            renderBlockPage();
+        }
+
+        function renderBlockPage() {
+            const tbody = document.querySelector("#blockTable tbody");
+            tbody.innerHTML = "";
+
+            const start = (currentPage - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+            const pageBlocks = currentBlocks.slice(start, end);
+
+            pageBlocks.forEach(row => {
+                tbody.innerHTML += `
+            <tr>
+                <td>${row.block}</td>
+                <td>${row.IncludingToday_error_days}</td>
+                <td>${row.IntraDay_error_days}</td>
+            </tr>
+        `;
+            });
+
+            document.getElementById("pageInfo").innerText = `Page ${currentPage} of ${Math.ceil(currentBlocks.length / rowsPerPage)}`;
+
+            // Update Chart for current page
+            const labels = pageBlocks.map(b => b.block);
+            const includingTodayValues = pageBlocks.map(b => b.IncludingToday_error_days);
+            const intraDayValues = pageBlocks.map(b => b.IntraDay_error_days);
+
+            if (blockChart) blockChart.destroy();
+            const ctx = document.getElementById("blockChart");
+            blockChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'IncludingToday', data: includingTodayValues, backgroundColor: '#ff6384' },
+                        { label: 'IntraDay', data: intraDayValues, backgroundColor: '#36a2eb' }
+                    ]
+                },
+                options: { responsive: true, scales: { y: { beginAtZero: true } } }
+            });
+        }
+
+        function nextPage() {
+            if (currentPage < Math.ceil(currentBlocks.length / rowsPerPage)) {
+                currentPage++;
+                renderBlockPage();
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderBlockPage();
+            }
+        }
+
+        // Render Pie Charts for bands
+        function renderPieCharts(p) {
+            const pieCards = document.getElementById("pieCards");
+            pieCards.innerHTML = "";
+
+            const types = ["IncludingToday", "IntraDay"];
+            const periods = ["day", "month", "quarter"];
+
+            // FIRST → IncludingToday for all periods
+            // THEN  → IntraDay for all periods
+            types.forEach(type => {
+                periods.forEach(periodKey => {
+                    const periodData = p[periodKey];
+                    if (!periodData || !periodData[type]) return;
+
+                    const dataObj = periodData[type];
+                    const bands = dataObj.bands ?? dataObj.total_bands;
+                    if (!bands) return;
+
+                    const periodLabel =
+                        periodKey === "day" ? periodData.date :
+                            periodKey === "month" ? periodData.month :
+                                `Q${periodData.quarter} ${periodData.year}`;
+
+                    // Create card
+                    const card = document.createElement("div");
+                    card.className = "pie-card";
+
+                    const title = document.createElement("h4");
+                    title.innerText = `${type} - ${periodKey} (${periodLabel})`;
+                    card.appendChild(title);
+
+                    const canvas = document.createElement("canvas");
+                    card.appendChild(canvas);
+                    pieCards.appendChild(card);
+
+                    new Chart(canvas.getContext("2d"), {
+                        type: 'pie',
+                        data: {
+                            labels: Object.keys(bands),
+                            datasets: [{
+                                data: Object.values(bands),
+                                backgroundColor: [
+                                    '#4caf50', '#ffeb3b', '#ff9800',
+                                    '#f44336', '#9c27b0', '#00bcd4'
+                                ]
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: { position: 'right' },
+                                title: { display: false }
+                            }
+                        }
+                    });
+                });
+            });
+        }
+
+
+        function renderDailyPerformance(dailyData) {
+            if (!dailyData || !dailyData.daily_performance) return;
+
+            dailyDataAll = dailyData.daily_performance;
+            dailyCurrentPage = 1;
+            renderDailyPage();
+            renderDailyChart();
+        }
+
+        function renderDailyChart() {
+            if (!dailyDataAll || dailyDataAll.length === 0) return;
+
+            const labels = dailyDataAll.map(d => d.date);
+            const includingTodayValues = dailyDataAll.map(d => d.IncludingToday_score);
+            const intraDayValues = dailyDataAll.map(d => d.IntraDay_score);
+
+            const ctx = document.getElementById("dailyPerformanceChart").getContext("2d");
+
+            if (dailyPerformanceChart) dailyPerformanceChart.destroy();
+
+            dailyPerformanceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'IncludingToday',
+                            data: includingTodayValues,
+                            borderColor: '#ff6384',
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                            tension: 0.3,
+                            fill: true,
+                        },
+                        {
+                            label: 'IntraDay',
+                            data: intraDayValues,
+                            borderColor: '#36a2eb',
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            tension: 0.3,
+                            fill: true,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true },
+                        x: { display: true }
+                    }
+                }
+            });
+        }
+
+        async function fetchDailyLast7Days() {
+            const today = new Date();
+            const endDate = today.toISOString().split("T")[0];
+            const past7 = new Date(today);
+            past7.setDate(today.getDate() - 6);
+            const startDate = past7.toISOString().split("T")[0];
+
+            // Get credentials from localStorage
+            const email = localStorage.getItem("login_email");
+            const secret = localStorage.getItem("login_secret");
+
+            if (!email || !secret) {
+                console.error("No credentials found. Please login first.");
+                return;
+            }
+
+            try {
+                const res = await fetch(`http://127.0.0.1:8000/dashboard?email=${encodeURIComponent(email)}&clientSecret=${encodeURIComponent(secret)}&start_date=${startDate}&end_date=${endDate}`);
+                const data = await res.json();
+
+                if (data.daily_performance_analysis) {
+                    renderDailyPerformance(data.daily_performance_analysis);
+                }
+            } catch (err) {
+                console.error("Error fetching last 7 days data:", err);
+            }
+        }
+
+
+
+        function renderDailyPage() {
+            const tbody = document.querySelector("#dailyPerformanceTable tbody");
+            tbody.innerHTML = "";
+
+            const start = (dailyCurrentPage - 1) * dailyRowsPerPage;
+            const end = start + dailyRowsPerPage;
+            const pageData = dailyDataAll.slice(start, end);
+
+            pageData.forEach(row => {
+                tbody.innerHTML += `
+            <tr>
+                <td>${row.date}</td>
+                <td>${row.IncludingToday_score}</td>
+                <td>${row.IntraDay_score}</td>
+            </tr>
+        `;
+            });
+
+            const totalPages = Math.ceil(dailyDataAll.length / dailyRowsPerPage);
+            document.getElementById("dailyPageInfo").innerText = `Page ${dailyCurrentPage} of ${totalPages}`;
+        }
+
+        function nextDailyPage() {
+            const totalPages = Math.ceil(dailyDataAll.length / dailyRowsPerPage);
+            if (dailyCurrentPage < totalPages) {
+                dailyCurrentPage++;
+                renderDailyPage();
+            }
+        }
+
+        function prevDailyPage() {
+            if (dailyCurrentPage > 1) {
+                dailyCurrentPage--;
+                renderDailyPage();
+            }
+        }
+
+        function exportDailyPerformance() {
+            if (!dailyDataAll || dailyDataAll.length === 0) {
+                alert("No data to export!");
+                return;
+            }
+
+            let csvContent = "Date,IncludingToday Score,IntraDay Score\n";
+
+            dailyDataAll.forEach(row => {
+                csvContent += `${row.date},${row.IncludingToday_score},${row.IntraDay_score}\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `daily_performance_${Date.now()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+
+        // Auto load today’s data
+        // window.onload = fetchDashboard;
+        window.onload = () => {
+            const email = localStorage.getItem("login_email");
+            const secret = localStorage.getItem("login_secret");
+
+            if (email && secret) {
+                document.getElementById("loginBox").style.display = "none";
+                document.getElementById("dashboardContent").style.display = "block";
+                fetchDashboard();
+            }
+
+            localStorage.removeItem("login_email");
+            localStorage.removeItem("login_secret");
+
+            document.getElementById("loginBox").style.display = "block";
+            document.getElementById("dashboardContent").style.display = "none";
+        };
+
+    </script>
+
+</body>
+
+</html>
